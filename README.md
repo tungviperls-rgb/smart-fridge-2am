@@ -2,42 +2,45 @@
 [![rank](https://make.fun/badge/u-bryanphan-what-your-smart-fridge-judges-you-for-at-0e7ee054/tungviperls-rgb/smart-fridge-2am/rank.svg)](https://make.fun/bounty/u-bryanphan-what-your-smart-fridge-judges-you-for-at-0e7ee054/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-what-your-smart-fridge-judges-you-for-at-0e7ee054)
 [![reward](https://make.fun/badge/u-bryanphan-what-your-smart-fridge-judges-you-for-at-0e7ee054/tungviperls-rgb/smart-fridge-2am/reward.svg)](https://make.fun/bounty/u-bryanphan-what-your-smart-fridge-judges-you-for-at-0e7ee054?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-what-your-smart-fridge-judges-you-for-at-0e7ee054)
 
-# smart-fridge-2am
+# What Your Smart Fridge Judges You For at 2 AM
 
-A tiny program for the make.fun bounty
-"What Your Smart Fridge Judges You For at 2 AM".
+A make.fun contest entry: exactly one short sentence — the message a smart
+fridge sends to the family group chat after the fourth door opening at 2 AM.
 
-It writes one short sentence to `entry.txt`: the smart fridge's
-message to the family group chat after the fourth door opening
-at 2 AM, reporting exactly what it witnessed.
+Contest: https://make.fun/bounty/u-bryanphan-what-your-smart-fridge-judges-you-for-at-0e7ee054
 
-## What it does
+## The entry
 
-- Holds the entry line as a single sentence in the fridge's voice.
-- Validates the line before writing it:
-  - exactly one line, with no double spaces;
-  - at most 175 characters and 175 UTF-8 bytes;
-  - ends with sentence punctuation.
-- Writes the line, plus a trailing newline, to `entry.txt`.
-- Sets the output file mode to `0644`.
+> Family, one-star review for Ben's fourth 2:07 AM visit: 40 seconds staring, Dad's last pudding gone, door left open — would not refrigerate again.
 
-## Run it
+The fridge reviews the human instead of the other way around: one scene
+(the fourth 2:07 AM visit, 40 seconds of staring, Dad's last pudding gone,
+the door left open) and one short reversing twist at the very end.
+
+## How it was chosen
+
+Eighteen variants with genuinely different mechanisms (review, support
+ticket, lockout, electricity invoice, security report, calorie judgment,
+defending forgotten food, parental controls, courtroom witness, diary,
+dating profile, weather forecast, sports commentary, prescription,
+negotiation, hostage talks, intervention, inventory audit) competed
+internally against the judge criteria — punchline timing, relatable 2 AM
+specificity, originality, clean family-friendly tone. The full competition
+record is in `variants.md`.
+
+## Running it
 
 ```sh
 python3 main.py
 ```
 
-By default the output directory is `/output`. To choose another
-directory, set the `MAKEFUN_OUTPUT_DIR` environment variable:
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/sf-v2-out python3 main.py
-cat /tmp/sf-v2-out/entry.txt
-```
-
-No third-party packages are required; only the Python 3
-standard library is used.
+This writes the entry to `$MAKEFUN_OUTPUT_DIR/entry.txt`
+(default `/output/entry.txt`), creating the directory if needed and setting
+the file mode to `0644`. Before writing, the script validates that the
+entry is a single line of at most 175 characters and 175 UTF-8 bytes,
+keeping a safety margin under the contest's 180-character gate.
+Standard library only; no dependencies.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT — see `LICENSE`.

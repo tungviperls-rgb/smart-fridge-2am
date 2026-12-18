@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Write the smart fridge's 2 AM family group-chat message to entry.txt.
+"""Write the smart-fridge 2 AM contest entry to entry.txt.
 
-The entry is one short sentence from the fridge itself: a witness report
-after the fourth door opening, with a named culprit, an exact time, and
-concrete evidence left behind in an empty container.
+The entry is a single sentence: the message a smart fridge sends to the
+family group chat after the fourth door opening at 2 AM. The contest gate
+is 1-180 characters; this script enforces a stricter 175-character and
+175-byte ceiling so the entry always keeps a safety margin.
 """
 
 import os
@@ -11,38 +12,49 @@ import stat
 from pathlib import Path
 
 ENTRY = (
-    "Family, 2:13 AM, fourth opening: Ben ate Mom's labeled lasagna "
-    "and wrote 'still here' on the empty tub. I keep food cold, not secrets."
+    "Family, one-star review for Ben's fourth 2:07 AM visit: "
+    "40 seconds staring, Dad's last pudding gone, door left open "
+    "\u2014 would not refrigerate again."
 )
 
-MAX_LENGTH = 175
-SENTENCE_ENDINGS = (".", "!", "?")
+MAX_CHARS = 175
+MAX_BYTES = 175
 
 
-def validate(text):
-    """Check the entry against the competition's one-line gate."""
-    if not text or text != text.strip():
-        raise ValueError("entry must not be empty or padded with spaces")
-    if "\n" in text or "\r" in text:
+def validate(entry: str) -> None:
+    """Raise ValueError unless the entry is one short line within budget."""
+    if not entry:
+        raise ValueError("entry must not be empty")
+    if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
-    if "  " in text:
-        raise ValueError("entry must not contain double spaces")
-    if len(text) > MAX_LENGTH:
-        raise ValueError("entry exceeds the character limit")
-    if len(text.encode("utf-8")) > MAX_LENGTH:
-        raise ValueError("entry exceeds the byte limit")
-    if not text.endswith(SENTENCE_ENDINGS):
-        raise ValueError("entry must end with sentence punctuation")
-    return text
+    if entry != entry.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
+    char_count = len(entry)
+    if char_count > MAX_CHARS:
+        raise ValueError(f"entry is {char_count} characters, limit {MAX_CHARS}")
+    byte_count = len(entry.encode("utf-8"))
+    if byte_count > MAX_BYTES:
+        raise ValueError(f"entry is {byte_count} UTF-8 bytes, limit {MAX_BYTES}")
 
 
-def main():
-    text = validate(ENTRY)
+def main() -> None:
+    validate(ENTRY)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"
-    output_path.write_text(text + "\n", encoding="utf-8")
-    os.chmod(output_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    output_path.write_text(ENTRY + "\n", encoding="utf-8")
+    output_path.chmod(stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    # Read back and verify: the file on disk must be exactly the validated
+    # entry, so a truncated or corrupted write fails loudly instead of
+    # silently submitting the wrong text.
+    written = output_path.read_text(encoding="utf-8")
+    if written != ENTRY + "\n":
+        raise RuntimeError(f"verification failed: {output_path} content mismatch")
+    validate(written.rstrip("\n"))
+    print(
+        f"wrote {output_path} "
+        f"({len(ENTRY)} characters, {len(ENTRY.encode('utf-8'))} UTF-8 bytes)"
+    )
 
 
 if __name__ == "__main__":
