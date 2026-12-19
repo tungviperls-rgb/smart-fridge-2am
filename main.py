@@ -1,68 +1,53 @@
 #!/usr/bin/env python3
-"""Smart fridge 2 AM group-chat message (make.fun entry v4).
+"""Smart fridge group-chat message: one short sentence, 1-180 gate.
 
-Prints exactly one short sentence: the message a smart fridge sends to the
-family group chat after watching someone open its door for the fourth time
-at 2 AM. The same line is written to entry.txt and output.txt in
-$MAKEFUN_OUTPUT_DIR when that variable is set, otherwise in the current
-working directory.
+The entry is the message a smart fridge sends to the family group chat
+after watching someone open its door for the fourth time at 2 AM.
+It is printed to stdout and written to entry.txt inside
+$MAKEFUN_OUTPUT_DIR when set, otherwise /output. Nothing is written
+next to this script. Python 3 standard library only.
 """
 
 import os
 import sys
-import tempfile
-from pathlib import Path
 
 ENTRY = (
-    'Family update: on Leo\'s fourth visit at 2:06, he whispered "shh" '
-    "to me, then took his sister's pudding. I am a fridge, not an accomplice."
+    "Family update, 2:14 AM: Maya opened me a fourth time, ate cold "
+    "rice with her fingers, and blamed the cat; the cat has an alibi."
 )
 
-MAX_CHARS = 180
-MAX_BYTES = 180
+MAX_CHARS = 175
+MAX_BYTES = 175
 
 
-def check_gate(text: str) -> None:
-    """Fail loudly if the entry breaks the competition length gate."""
-    if "\n" in text or "\r" in text:
+def validate(entry):
+    """Check the entry against the gate; return (chars, bytes)."""
+    chars = len(entry)
+    size = len(entry.encode("utf-8"))
+    if not entry.isascii():
+        raise ValueError("entry must be ASCII only")
+    if not 1 <= chars <= MAX_CHARS:
+        raise ValueError(f"entry is {chars} characters, gate is 1-{MAX_CHARS}")
+    if size > MAX_BYTES:
+        raise ValueError(f"entry is {size} bytes, gate is at most {MAX_BYTES}")
+    if "\n" in entry:
         raise ValueError("entry must be a single line")
-    char_count = len(text)
-    byte_count = len(text.encode("utf-8"))
-    if char_count > MAX_CHARS:
-        raise ValueError(f"entry is {char_count} chars, gate is {MAX_CHARS}")
-    if byte_count > MAX_BYTES:
-        raise ValueError(f"entry is {byte_count} bytes, gate is {MAX_BYTES}")
+    return chars, size
 
 
-def write_atomically(path: Path, content: str) -> None:
-    """Write via a temp file in the same directory, then rename into place."""
-    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(content)
-        # mkstemp creates mode-0600 files; make the result normally readable
-        # so a grader running as another user can still open it.
-        os.chmod(tmp_name, 0o644)
-        os.replace(tmp_name, path)
-    except BaseException:
-        try:
-            os.unlink(tmp_name)
-        except OSError:
-            pass
-        raise
+def output_dir():
+    return os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
 
-def main() -> int:
-    check_gate(ENTRY)
-
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or Path.cwd())
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    payload = ENTRY + "\n"
-    for filename in ("entry.txt", "output.txt"):
-        write_atomically(output_dir / filename, payload)
-
+def main():
+    chars, size = validate(ENTRY)
+    target = output_dir()
+    os.makedirs(target, exist_ok=True)
+    path = os.path.join(target, "entry.txt")
+    with open(path, "w", encoding="ascii", newline="\n") as handle:
+        handle.write(ENTRY + "\n")
     print(ENTRY)
+    print(f"({chars} characters, {size} bytes, written to {path})", file=sys.stderr)
     return 0
 
 

@@ -1,49 +1,46 @@
-# Smart Fridge 2 AM — v4 variants
+# Smart Fridge v5 — internal variants
 
-Gate: 180 characters AND 180 UTF-8 bytes max. Aim 95–150, keep at least 5 margin.
-All variants below are plain ASCII, so byte count equals character count for every line.
+Brief: exactly one short sentence — the message a smart fridge sends to the
+family group chat after the fourth door opening at 2 AM. Pairwise late-night
+comedy judging: punchline timing, relatable 2 AM specificity, originality,
+clean. Gate 1-180 characters; every variant below is ASCII, one sentence,
+112-136 characters/bytes (safety margin under 175), one scene, fridge as
+reporter, a named person causes the consequence, and a 4-7 word reversing
+closer after the semicolon.
 
-## Variants (24)
+Avoided (already used in earlier versions): labelled lasagna / "still here"
+empty box / keeps food cold but not secrets; one-star review of Ben; Leo
+whispering "shh" and taking his sister's pudding / not an accomplice.
 
-1. (123 bytes / 123 chars) Family update: on Ben's fourth visit at 2:07, he reopened me after 9 seconds, expecting the chicken to respawn. It did not.
-2. (137 bytes / 137 chars) Family update: on Leo's fourth visit at 2:06, he whispered "shh" to me, then took his sister's pudding. I am a fridge, not an accomplice.
-3. (95 bytes / 95 chars) Dad just read the cheesecake label after eating two slices, like terms he had already accepted.
-4. (108 bytes / 108 chars) Maya opened me, closed me, and reopened me in 8 seconds. The leftovers had not evolved. She ate them anyway.
-5. (124 bytes / 124 chars) Family meeting requested: Tom apologized to me before taking Mom's last yogurt. The apology was sincere. The yogurt is gone.
-6. (103 bytes / 103 chars) Ben checked every expiry date except on the cake he wanted. Selective science at 2 AM is still science.
-7. (93 bytes / 93 chars) I dimmed my light to protect Dad's dignity. He thanked me, then ate cold pizza over the sink.
-8. (100 bytes / 100 chars) Leo used his phone flashlight while my door was wide open. Stealth level: standing in a lit doorway.
-9. (106 bytes / 106 chars) Update: Sara rearranged the shelves to hide a missing cheese slice. I restored nothing. I simply told you.
-10. (111 bytes / 111 chars) Tom has opened me four times tonight. I have started naming the visits like episodes. This one is "Just Water."
-11. (98 bytes / 98 chars) At 2:11, Ben said "just water" while holding cheesecake. I keep drinks cold; I do not keep alibis.
-12. (103 bytes / 103 chars) Maya stood in my light for 47 seconds, changed nothing, and left hopeful. The food remains unimpressed.
-13. (109 bytes / 109 chars) Dad folded a cheese slice into quarters, presumably to make it legally one bite. The family court may decide.
-14. (105 bytes / 105 chars) Leo put an empty plate in the dishwasher to suggest a meal happened. I witnessed the standing-up version.
-15. (109 bytes / 109 chars) Sara guessed the leftover password hint in two tries. It was Mom's birthday. Security has been notified: you.
-16. (108 bytes / 108 chars) I added "self-control" to the shopping list after Tom's fourth visit. It is not in stock. He checked anyway.
-17. (111 bytes / 111 chars) Ben treated my door chime like a starting pistol and still lost to the closing ice maker. No medal, one pickle.
-18. (107 bytes / 107 chars) At 2:03, Maya moved the milk aside to look behind it, as if snacks hide from her specifically. They do not.
-19. (91 bytes / 91 chars) Dad opened me in socks, silently, then dropped a spoon. The spoon has confessed everything.
-20. (98 bytes / 98 chars) Leo asked the group chat earlier for willpower. At 2:06 he asked me for pudding. I answered first.
-21. (97 bytes / 97 chars) Tom now has guest access until breakfast. Family privileges resume when he stops visiting hourly.
-22. (100 bytes / 100 chars) Sara ate one grape, nodded like a judge, then took the whole bunch. The tasting notes were positive.
-23. (131 bytes / 131 chars) Family update: Ben's fourth visit lasted 47 seconds, changed no shelves, and somehow raised his hopes. The chicken remains chicken.
-24. (106 bytes / 106 chars) At 2:09, Maya scheduled a family meeting in my calendar, then cancelled it for cake. Democracy has fallen.
+## Variants (characters = bytes, ASCII)
 
-## Judging
+1. (127) Family update, 2:14 AM: Maya opened me a fourth time, ate cold rice with her fingers, and blamed the cat; the cat has an alibi.
+2. (125) Family alert, 2:09 AM: Dad opened me a fourth time and drank pickle brine straight from the jar; hydration has left the chat.
+3. (131) 2:11 AM report: Noah opened me a fourth time, sniffed the milk, winced, drank anyway, and put it back; tomorrow's cereal is doomed.
+4. (129) Incident, 2:16 AM: Uncle Ray opened me a fourth time and removed two pizza slices; he denies everything, but the crumbs disagree.
+5. (134) Family update, 2:05 AM: June opened me a fourth time and left one fingerprint in the birthday cake; the investigation is already over.
+6. (124) 2:13 AM alert: Lily opened me a fourth time and drank juice straight from the carton; the clean cups saw everything tonight.
+7. (130) Family report, 2:19 AM: Ethan opened me a fourth time, ate cold fries over the sink, and whispered protein; fries are not protein.
+8. (124) 2:17 AM update: Priya opened me a fourth time and sprayed whipped cream straight into her mouth; the can weighs nothing now.
+9. (132) Family update, 2:04 AM: Aunt Rosa said just looking four times, and four cheese slices vanished; looking is expensive in this house.
+10. (121) 2:12 AM report: Sam opened me a fourth time, stood barefoot in my light, and ate one grape; one grape was never the plan.
+11. (132) Family alert, 2:08 AM: Ava opened me a fourth time, checked her teeth in my light, then ate spinach dip; vanity lost to spinach dip.
+12. (113) 2:15 AM update: Grandpa opened me a fourth time and built a ham sandwich in my light; his snack had three floors.
+13. (132) Family report, 2:10 AM: Dad opened me a fourth time and ate salami slice by slice for nine minutes; the salami never stood a chance.
+14. (123) 2:22 AM alert: Grandma opened me a fourth time, took frozen peas for her sore knee, then ate them; recovery is going great.
+15. (136) Family update, 2:21 AM: Caleb opened me a fourth time, drank half the orange juice, and refilled it with water; breakfast will find out.
+16. (131) 2:07 AM report: Nora opened me a fourth time and ate cold noodles straight from the container; the clean bowl stayed clean tonight.
+17. (123) Family alert, 2:03 AM: Mom opened me a fourth time, found no cake, and ate the cooking cheese; we have no emergency cheese.
+18. (112) 2:18 AM update: Zoe opened me a fourth time just to crunch ice cubes in the dark; the whole house heard dessert.
 
-Criteria: instant punchline timing, relatable 2 AM specificity, originality, clean family-friendly English, first-person fridge voice reporting to the family group chat, one scene plus one twist, specific name/number/evidence detail, short reversing closer.
+## Winner: variant 1 (127 characters / 127 bytes)
 
-Finalists:
-- #1 (respawn): most universally relatable reopen-the-fridge gag, but the respawn metaphor is a familiar meme, so originality is only medium.
-- #13 (cheese quarters / family court): strong visual loophole gag, but a court verdict sits close to the v3 review/judgment mechanism.
-- #19 (spoon confessed): punchy and original, but the stakes are low and no family member is wronged, so the group-chat report feels less necessary.
-- #15 (password hint): clever security mechanism, but it needs a smart-fridge password setup the reader must accept before the joke lands.
-- #2 (whispered "shh" / not an accomplice): the joke is physical and immediate — a person shushing an appliance — then escalates with a concrete, relatable theft (his sister's pudding), and the closer reverses the fridge's role from silent witness to refusing accomplice.
+Family update, 2:14 AM: Maya opened me a fourth time, ate cold rice with her fingers, and blamed the cat; the cat has an alibi.
 
-Winner: #2 — 137 bytes / 137 chars, inside the 95–150 aim with 43 margin under the 180 gate.
-
-Why it beats the earlier mechanisms:
-- Versus v2 (labelled lasagna eaten, "still here" note, fridge keeps food cold not secrets): v2 is about concealing evidence after the fact and ends on a secrets denial. #2 happens live, in one whispered interaction, and the fridge is not keeping a secret — it is actively refusing to be recruited into the crime, which is a different comic role and a faster punchline.
-- Versus v3 (1-star review, "would not refrigerate again"): v3 is a rating/verdict format with no physical scene. #2 has a staged moment anyone can picture (whispering "shh" at a fridge at 2:06 on the fourth visit), a named culprit, a named victim, and a specific stolen item, so it scores on specificity and originality rather than on a review-format twist.
-- It also avoids the crowd defaults: no leftover judging, no "we have food at home", no diet shame, no door alarm, no camera/photo evidence, no therapy fridge.
+Why it wins the internal round: the most 2 AM-specific physical detail
+(cold rice eaten with fingers), a named culprit who creates the consequence
+by blaming the cat, and the shortest reversing closer — the five-word
+"the cat has an alibi" lands last, after the semicolon, with no wasted
+words. It is a fresh scene versus the competing v4 (Leo, pudding,
+accomplice), keeps the fridge as the reporting witness, and stays a single
+clean sentence well inside the gate.
